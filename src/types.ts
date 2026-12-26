@@ -1,4 +1,4 @@
-export type TabId = 'studio' | 'code' | 'pipeline' | 'api';
+export type TabId = 'studio' | 'code' | 'pipeline' | 'api' | 'github';
 
 export interface Point2D {
   x: number; // normalized 0..1 relative to image natural dimensions

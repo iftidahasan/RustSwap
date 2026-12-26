@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
+  BookOpen,
   Code2,
   Cpu,
   Download,
@@ -20,6 +21,7 @@ import { StudioView } from './components/StudioView';
 import { CodeExplorerView } from './components/CodeExplorerView';
 import { PipelineView } from './components/PipelineView';
 import { ApiDocsView } from './components/ApiDocsView';
+import { GitHubKitView } from './components/GitHubKitView';
 
 const STORAGE_CONFIG = 'rustswap_config_v1';
 const STORAGE_URL = 'rustswap_server_url_v1';
@@ -35,6 +37,7 @@ const NAV_ITEMS: Array<{
   { id: 'code', label: 'সোর্স কোড', breadcrumb: 'Rust সার্ভার কোড', icon: Code2 },
   { id: 'pipeline', label: 'পাইপলাইন ও কনফিগ', breadcrumb: 'একুরেসি পাইপলাইন', icon: Cpu },
   { id: 'api', label: 'API ও ডিপ্লয়', breadcrumb: 'ডিপ্লয় ও ডকুমেন্টেশন', icon: TerminalSquare },
+  { id: 'github', label: 'GitHub কিট', breadcrumb: 'GitHub ও স্ক্রিনশট', icon: BookOpen },
 ];
 
 export default function App() {
@@ -330,6 +333,8 @@ export default function App() {
           )}
 
           {activeTab === 'api' && <ApiDocsView serverUrl={serverUrl} config={config} />}
+
+          {activeTab === 'github' && <GitHubKitView />}
         </main>
       </div>
     </div>

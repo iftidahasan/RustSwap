@@ -103,6 +103,19 @@ async function startServer() {
     }
   });
 
+  app.get('/api/github-readme', (_req, res) => {
+    try {
+      const readmePath = path.resolve(process.cwd(), 'README.md');
+      const content = fs.existsSync(readmePath) ? fs.readFileSync(readmePath, 'utf-8') : '';
+      res.json({ ok: true, content });
+    } catch (err) {
+      res.status(500).json({
+        ok: false,
+        error: err instanceof Error ? err.message : 'Failed to read README.md',
+      });
+    }
+  });
+
   app.get('/api/rust-server/download', async (_req, res) => {
     try {
       const files = collectRustFiles(RUST_SERVER_ROOT);
