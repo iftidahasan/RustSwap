@@ -1,0 +1,42 @@
+# RustSwap Server Configuration
+# Environment variables with prefix RUSTSWAP_ override these values.
+
+[server]
+host = "0.0.0.0"
+port = 8080
+max_upload_mb = 25
+max_concurrent_jobs = 2
+cors_allow_origin = "*"
+static_dir = "./public"
+
+[runtime]
+# Execution provider: "cpu" | "cuda" | "tensorrt" | "coreml" | "directml"
+execution_provider = "cuda"
+device_id = 0
+intra_threads = 4
+inter_threads = 2
+
+[models]
+models_dir = "./models"
+detector = "det_10g.onnx"
+recognizer = "w600k_r50.onnx"
+swapper = "inswapper_128.onnx"
+# Optional restoration model: "GFPGANv1.4.onnx" | "codeformer.onnx" | ""
+restorer = "GFPGANv1.4.onnx"
+# Optional occlusion-aware parsing model: "face_parsing.onnx" | ""
+parser = "face_parsing.onnx"
+# Optional pre-extracted 512x512 ArcFace -> InSwapper projection matrix (.bin f32 LE)
+emap_path = "./models/emap_512x512.bin"
+
+[pipeline]
+det_size = 640
+det_thresh = 0.50
+nms_thresh = 0.40
+swap_passes = 1
+color_transfer = "reinhard_lab"
+mask_type = "bisenet"
+mask_blur = 14
+mask_erode = 2
+restorer_blend = 0.72
+codeformer_fidelity = 0.65
+jpeg_quality = 94

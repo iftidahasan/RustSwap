@@ -1,0 +1,6 @@
+{
+  "name": "RustSwap Studio",
+  "description": "হাই-একুরেসি Rust (Axum + ONNX Runtime) ফেস সোয়াপ ওয়েব সার্ভার, ডাউনলোডযোগ্য প্রোজেক্ট এবং ইন্টার‍্যাক্টিভ অ্যালাইনমেন্ট ওয়েব স্টুডিও।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
